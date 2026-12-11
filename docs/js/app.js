@@ -20,11 +20,13 @@ function screen(title, game) {
   $('title').textContent = title;
   $('score').textContent = '';
   $('root').innerHTML = '';
+  $('root').className = '';
   $('back').hidden = !game;
   tg?.BackButton?.[game ? 'show' : 'hide']();
 }
 function menu() {
   screen('Аркада');
+  $('root').className = 'menu';
   for (const [id, g] of Object.entries(GAMES)) {
     const b = document.createElement('button');
     b.className = 'card';
@@ -33,6 +35,9 @@ function menu() {
     b.onclick = () => { screen(g.title, true); g.start($('root'), ctrl.signal); };
     $('root').append(b);
   }
+  const r = document.createElement('button');
+  r.className = 'card'; r.textContent = '🏆 Рекорды'; r.onclick = showRecords;
+  $('root').append(r);
 }
 $('back').onclick = menu;
 tg?.BackButton?.onClick(menu);

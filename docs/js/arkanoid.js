@@ -11,14 +11,14 @@ GAMES.arkanoid = {title: 'Арканоид', about: 'Разбей всю фиг�
     'шахматы': ['#.#.#.#.#', '.#.#.#.#.', '#.#.#.#.#', '.#.#.#.#.', '#.#.#.#.#']
   };
   const R = 6, PY = 395, PW = 70, SPEED = 300;
-  let bricks, ball, px = 150, lives, state, last, frame, name = '';
+  let bricks, ball, px = 150, lives, state, last, frame, name = '', t0;
 
   const newLevel = () => {
     const names = Object.keys(SHAPES).filter(n => n !== name);
     name = names[Math.random() * names.length | 0];
     bricks = SHAPES[name].flatMap((row, j) => [...row].flatMap((v, i) =>
       v === '#' ? [{x: 6 + i * 32, y: 40 + j * 20, w: 30, h: 18, col: `hsl(${j * 45} 80% 65%)`}] : []));
-    lives = 3; wait('Фигура: ' + name);
+    lives = 3; t0 = 0; wait('Фигура: ' + name);
   };
   const wait = text => { state = 'ready'; status.textContent = `${text}. Жизни: ${lives}`; btn.textContent = 'Старт'; };
   const launch = () => {
@@ -26,7 +26,7 @@ GAMES.arkanoid = {title: 'Арканоид', about: 'Разбей всю фиг�
     if (state === 'end') return newLevel();
     const a = (Math.random() - .5) * 1.2;
     ball.vx = Math.sin(a) * SPEED; ball.vy = -Math.cos(a) * SPEED;
-    state = 'play'; btn.textContent = 'Новая фигура';
+    state = 'play'; t0 ||= Date.now(); btn.textContent = 'Новая фигура';
     status.textContent = `Жизни: ${lives}`;
   };
   const move = x => px = Math.max(PW / 2, Math.min(300 - PW / 2, x));
@@ -49,7 +49,7 @@ GAMES.arkanoid = {title: 'Арканоид', about: 'Разбей всю фиг�
       if (ox < oy) ball.vx = Math.abs(ball.vx) * Math.sign(ball.x - b.x - b.w / 2);
       else ball.vy = Math.abs(ball.vy) * Math.sign(ball.y - b.y - b.h / 2);
       bricks.splice(i, 1); haptic();
-      if (!bricks.length) { state = 'end'; status.textContent = 'Победа! Фигура разбита'; btn.textContent = 'Следующая фигура'; }
+      if (!bricks.length) { record('arkanoid', Math.round((Date.now() - t0) / 1000)); state = 'end'; status.textContent = 'Победа! Фигура разбита'; btn.textContent = 'Следующая фигура'; }
     }
     if (ball.y > 420) {
       if (--lives) wait('Мяч упущен');

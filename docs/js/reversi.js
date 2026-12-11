@@ -29,6 +29,7 @@ GAMES.reversi = {title: 'Реверси', about: 'Ты играешь чёрны
     if (skipped && !moves(turn).length) {
       turn = 0; draw();
       const d = count(1) - count(2);
+      if (d > 0) record('reversi', count(1));
       status.textContent = d > 0 ? 'Победа!' : d < 0 ? 'Бот победил' : 'Ничья';
       return;
     }

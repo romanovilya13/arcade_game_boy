@@ -18,7 +18,7 @@ dp = Dispatcher()
 async def start(message: Message):
     kb = InlineKeyboardMarkup(inline_keyboard=[[
         InlineKeyboardButton(text="🕹 Играть", web_app=WebAppInfo(url=URL))]])
-    await message.answer("2048, тетрис, реверси и арканоид. Выбирай игру!", reply_markup=kb)
+    await message.answer("9 игр и таблица рекордов. Выбирай игру!", reply_markup=kb)
 
 
 async def main():

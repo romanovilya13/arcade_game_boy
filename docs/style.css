@@ -19,3 +19,32 @@ canvas{display:block;margin:auto;height:min(60vh,520px);max-width:100%;backgroun
 .pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .status{text-align:center;margin:12px 0;font-size:13px;min-height:18px}
 .wide{width:100%}
+#root.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu .card{margin:0;padding:18px 12px;font-size:17px}
+.b2048{position:relative;aspect-ratio:1;background:var(--panel);border-radius:12px;touch-action:none;margin:0 4px}
+.b2048 section{position:absolute;top:0;left:0;width:25%;height:25%;padding:4px;transition:transform .18s ease-in-out}
+.b2048 section div{height:100%;display:grid;place-items:center;border-radius:8px;color:#1b1650;font-weight:800}
+.new{animation:new .2s ease-out}.pop{animation:pop .2s ease-out}
+@keyframes new{from{transform:scale(0)}}
+@keyframes pop{50%{transform:scale(1.2)}}
+.rev .sq{background:#c9c3f0;font-size:min(8vw,32px);line-height:1}.rev .sq.dk{background:#6a5fb0}
+.rev .sq.sel,.sud .sel{background:var(--a)}.rev .sq.hint{box-shadow:inset 0 0 0 3px var(--b)}
+b.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}b.k{color:#111}
+b.man{display:grid;place-items:center;width:76%;height:76%;border-radius:50%;font-size:16px;border:2px solid #888}
+b.man.w{background:#fff;color:#c80;text-shadow:none}b.man.k{background:#111;color:#fc4}
+.sud{grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}
+.sud button{aspect-ratio:1;padding:0;border-radius:3px;color:var(--b)}
+.sud .alt{background:#3b3390}.sud .fix{color:var(--text)}.sud .bad{color:var(--c)}.sud .sel{color:#000}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.sol .row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-bottom:10px;align-items:start}
+.card0{height:44px;border-radius:5px;border:1px solid #fff4;font-size:12px;text-align:center;padding-top:3px}
+.card0.up{background:#fff;color:#111}.card0.red{color:#c0143c}.card0.down{background:#176b66}
+.card0.sel{background:var(--a)}
+.row>div>.card0+.card0{margin-top:-24px;position:relative}
+h2{font-size:15px;margin:16px 0 6px}h2 small{font-weight:500;color:var(--a);font-size:11px}
+table{width:100%;font-size:12px}td{padding:3px}
+.p3{grid-template-columns:repeat(3,1fr);margin:0 0 10px}.p2{grid-template-columns:1fr 1fr;margin:0 0 10px}
+.pad button.on{background:var(--a);color:var(--bg)}
+.sud button{display:grid;place-items:center;min-width:0;overflow:hidden}
+.sud small{font-size:7px;line-height:1.2;word-break:break-all;letter-spacing:1px;color:#fffa}
+.sud .near{box-shadow:inset 0 0 0 20px #fff1}.sud .same{box-shadow:inset 0 0 0 2px var(--a)}.sud .sel small{color:#000}

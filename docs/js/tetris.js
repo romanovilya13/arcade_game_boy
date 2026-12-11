@@ -8,7 +8,7 @@ GAMES.tetris = {title: 'Тетрис', about: 'Тап поворачивает, 
   const spawn = () => {
     const k = Math.random() * 7 | 0;
     p = {m: SHAPES[k], col: COLORS[k], x: 3, y: 0};
-    if (hit(p.m, p.x, p.y)) { over = true; status.textContent = 'Игра окончена'; }
+    if (hit(p.m, p.x, p.y)) { over = true; record('tetris', score); status.textContent = 'Игра окончена'; }
   };
   const cell = (x, y, col) => { c.fillStyle = col; c.fillRect(x * 20 + 1, y * 20 + 1, 18, 18); };
   const draw = () => {
@@ -47,6 +47,6 @@ GAMES.tetris = {title: 'Тетрис', about: 'Тап поворачивает, 
   [...pad.children].forEach((b, i) => b.onclick = () => act(['left', 'tap', 'right', 'down'][i]));
   again.onclick = reset;
   controls(cv, signal, act);
-  signal.addEventListener('abort', () => clearTimeout(timer));
+  signal.addEventListener('abort', () => { clearTimeout(timer); if (!over) record('tetris', score); });
   reset();
 }};
